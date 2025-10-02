@@ -2,53 +2,53 @@ import React, { useState, useEffect } from 'react'
 import PWABadge from './PWABadge.jsx'
 import './App.css'
 
-const MOTO_DATA = [
+const ANIMALES_DATA = [
   {
     id: 1,
-    name: 'Ducati Panigale V4',
+    name: 'camaleon',
     image:
-      'https://images.ctfassets.net/8zlbnewncp6f/3E1s5ccAbthvdC4CGEl23t/6497b7856829bb5b08f71fdb065273b8/ducati-panigale-v4-plano-lateral.png?w=500&h=500&fit=pad&fm=webp&q=95',
-    description: 'La superbike por excelencia. Potencia y diseño italiano.',
+      'https://www.adiosmascota.es/wp-content/uploads/2022/06/colorful-chameleon-panther-on-branch-with-blurred-background-close-up.jpg',
+    description: 'reptil fascinante de la familia Chamaeleonidae, conocido por su habilidad para cambiar de color y por características físicas únicas que lo adaptan perfectamente a su vida arborícola.',
   },
   {
     id: 2,
-    name: 'BMW S 1000 RR',
+    name: 'Doberman Pischner',
     image:
-      'https://images.ctfassets.net/8zlbnewncp6f/5v0ONmcBvvDbo3YkLAkZbv/2c8df0cf7c7cf97920959fd5f92d12b8/motocicleta-bmw-s-1000-rr-plano-general-lateral__1_.jpg?w=500&h=500&fit=pad&fm=webp&q=95',
-    description: 'Ingeniería alemana para un rendimiento superior en pista.',
+      'https://i.blogs.es/eec03c/anna-kozakova-x1tdpofdt1c-unsplash/450_1000.jpeg',
+    description: ' perro de origen alemán, conocido por ser una raza inteligente, leal y valiente',
   },
   {
     id: 3,
-    name: 'Kawasaki Ninja H2',
+    name: 'Serpiente azul',
     image:
-      'https://images.squarespace-cdn.com/content/v1/639bda5c64492137de0500b9/1695318667437-H0UTRDNVVW8XPDFFB1OB/889aec03-3df0-4b84-911a-9da806ae7455.jpg',
-    description: 'La única hipermoto de producción con supercargador.',
+      'https://cuidateplus.marca.com/sites/default/files/styles/ratio_43/public/cms/serpiente-azul.jpg.webp?itok=jtGj3joI',
+    description: 'reptil carnívoro, de cuerpo alargado, cilíndrico y sin extremidades',
   },
   {
     id: 4,
-    name: 'Yamaha YZF-R1M',
-    image: 'https://www.yamaha-motor.com.mx/assets/images/motorcycles/thumbnails/yzf-r7-2024.jpg',
-    description: 'Tecnología de MotoGP para la calle y el circuito.',
+    name: 'Conejo',
+    image: 'https://upload.wikimedia.org/wikipedia/commons/3/37/Oryctolagus_cuniculus_Tasmania_2.jpg',
+    description: 'pequeño mamífero herbívoro de la familia Leporidae, conocido por sus largas orejas y su gran capacidad de reproducción',
   },
   {
     id: 5,
-    name: 'Honda CBR1000RR-R',
-    image: 'https://www.honda.mx/web/img/motorcycles/models/supersport/cbr1000rr-r-fireblade/colors/rojo.png',
-    description: 'Potencia total y control absoluto, nacida para competir.',
+    name: 'Gato',
+    image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/4/4d/Cat_November_2010-1a.jpg/250px-Cat_November_2010-1a.jpg',
+    description: 'pequeño mamífero carnívoro de la familia de los félidos. Estos animales, que conviven con los humanos desde hace miles de años, son depredadores naturales con habilidades de caza muy desarrolladas',
   },
   {
     id: 6,
-    name: 'Aprilia Brutalle 1000RR',
-    image: 'https://dlgmotoart.com/cdn/shop/files/7_8fc82e59-fc6f-4c43-bf74-c378a101c0e2.jpg?v=1692318718',
-    description: 'El resultado de la experiencia en el Campeonato del Mundo de SBK.',
+    name: 'Capibara',
+    image: 'https://www.zooplus.es/magazine/wp-content/uploads/2024/02/Capibara-1.webp',
+    description: 'roedor más grande del mundo y habita en las zonas de llanos y pantanos de Sudamérica, especialmente en la cuenca del Amazonas.',
   },
 ]
 
 function Header({ title }) {
   return (
-    <header className="bg-dark text-white p-4 mb-4 text-center rounded-bottom shadow">
+    <header className="bg-green text-dark p-4 mb-4 text-center rounded-bottom shadow">
       <h1 className="display-4">{title}</h1>
-      <p className="lead">Elige tu próxima aventura sobre dos ruedas</p>
+      <p className="lead">Elige tu próxima mascota o mejor amigo</p>
     </header>
   )
 }
@@ -57,7 +57,7 @@ function Footer({ year }) {
   return (
     <footer className="bg-dark text-white text-center p-3 mt-5 rounded-top shadow-sm">
       <small>
-        &copy; {year} Concesionaria de Motos Montoya. Todos los derechos reservados.
+        &copy; {year} Tienda de animales Montoya. Todos los derechos reservados.
       </small>
     </footer>
   )
@@ -90,7 +90,7 @@ function MotoCarousel({ motos, onSelect, selectedMoto }) {
   useEffect(() => {
     const interval = setInterval(() => {
       setCurrentIndex((prevIndex) => (prevIndex + 3) % motos.length)
-    }, 4000)
+    }, 6000)
     return () => clearInterval(interval)
   }, [motos.length])
 
@@ -114,6 +114,7 @@ function MotoCarousel({ motos, onSelect, selectedMoto }) {
 
 function PurchaseForm({ onSubmit }) {
   const [name, setName] = useState('')
+  const [adress, setAdress] = useState('')
   const [selectedMoto, setSelectedMoto] = useState(null)
   const [isSubmitted, setIsSubmitted] = useState(false)
 
@@ -124,7 +125,7 @@ function PurchaseForm({ onSubmit }) {
   const handleSubmit = (e) => {
     e.preventDefault()
     if (!name || !selectedMoto) {
-      alert('Por favor, ingresa tu nombre y selecciona una moto.')
+      alert('Por favor, ingresa tu nombre y selecciona un animal.')
       return
     }
     setIsSubmitted(true)
@@ -136,7 +137,10 @@ function PurchaseForm({ onSubmit }) {
       <div className="alert alert-success text-center p-4 shadow">
         <h4 className="alert-heading">¡Gracias por tu compra, {name}!</h4>
         <p>
-          Tu solicitud para la <strong>{selectedMoto.name}</strong> ha sido enviada con éxito.
+          Tu solicitud para la/el <strong>{selectedMoto.name}</strong> ha sido enviada con éxito.
+        </p>
+        <p>
+          y será enviada a <strong>{adress}</strong> en los proximos dias.
         </p>
         <p className="mb-0">Nos pondremos en contacto contigo pronto.</p>
       </div>
@@ -146,7 +150,7 @@ function PurchaseForm({ onSubmit }) {
   return (
     <section className="p-4 bg-light rounded shadow">
       <h2 className="text-center mb-4">Completa tu Compra</h2>
-      <MotoCarousel motos={MOTO_DATA} onSelect={handleMotoSelect} selectedMoto={selectedMoto} />
+      <MotoCarousel motos={ANIMALES_DATA} onSelect={handleMotoSelect} selectedMoto={selectedMoto} />
       <form onSubmit={handleSubmit}>
         <div className="row align-items-end">
           <div className="col-md-5 mb-3">
@@ -165,9 +169,23 @@ function PurchaseForm({ onSubmit }) {
           </div>
           <div className="col-md-5 mb-3">
             <label className="form-label">
-              <strong>Moto Seleccionada:</strong>
+              <strong>Animal Seleccionado:</strong>
             </label>
             <input type="text" className="form-control form-control-lg" value={selectedMoto ? selectedMoto.name : 'Ninguna'} readOnly disabled />
+          </div>
+          <div className="col-md-5 mb-3">
+            <label htmlFor="name" className="form-label">
+              <strong>Tu Direccion:</strong>
+            </label>
+            <input
+              type="text"
+              id="adress"
+              className="form-control form-control-lg"
+              value={adress}
+              onChange={(e) => setAdress(e.target.value)}
+              placeholder="Ej. Calle falsa"
+              required
+            />
           </div>
           <div className="col-md-2 mb-3 d-grid">
             <button type="submit" className="btn btn-success btn-lg">
@@ -187,7 +205,7 @@ function App() {
 
   return (
     <div className="container mt-3">
-      <Header title="Concesionaria de Motos Montoya" />
+      <Header title="Tienda de animales Montoya" />
       <main>
         <PurchaseForm onSubmit={handlePurchase} />
       </main>
